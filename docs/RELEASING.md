@@ -30,8 +30,9 @@ it is an identifier, not a secret.
 1. Confirm `versionName` and `versionCode` in `app/build.gradle.kts`, the top `docs/CHANGELOG.md`
    entry, and `docs/FEATURES.md` agree.
 2. Run `tools/check.sh` and make sure it passes.
-3. Build the signed release APK (`tools/install.sh` builds it, or run
-   `./gradlew :app:assembleRelease` with the local Android/Java environment).
+3. Build the signed release APK with `./gradlew :app:assembleRelease` using the local
+   Android/Java environment (`tools/check.sh` also builds it; do not use `tools/install.sh`,
+   which additionally installs to a connected phone).
 4. Verify the artifact before upload:
    - `apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk`
      shows the expected certificate fingerprint above.
