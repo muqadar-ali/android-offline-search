@@ -4,7 +4,25 @@ Versions follow the app's `versionName` in `app/build.gradle.kts` (SemVer `0.x`)
 Feature IDs refer to [`docs/FEATURES.md`](FEATURES.md).
 `tools/check-docs.sh` fails if the top version here differs from the Gradle version.
 
-## v0.4.1 — 2026-12-28 (current)
+## v0.4.2 — 2026-12-28 (current)
+
+**Fixes**
+- F24 pending text work follows the battery setting: toggling "Read text on battery" now cancels and
+  replaces the unique `ll-text` worker with the matching charging constraint (`ExistingWorkPolicy.REPLACE`)
+  instead of keeping a stale charging-only request (`KEEP`). Manual "Re-scan files now" and permission
+  grant also re-enqueue with the current setting; toggling off restores the charging-only constraint.
+- F15 pending-text status no longer claims "Search works now" while text is still unindexed: when files
+  are waiting and on-battery extraction is off it says how many are pending and that charging or the
+  "Read text on battery" toggle is required.
+- README documents first-run indexing on low battery (why text search looks empty until charging
+  or the on-battery toggle) and that reinstalling keeps one private DB with no duplicate storage.
+
+**Tests**
+- `tools/check.sh` (debug + release build, 41 JVM tests, androidTest compile, offline gate, docs gate).
+- Device validation blocked: phone battery was 3% during investigation, which is exactly why
+  `SweepWorker`/`TextWorker` constraints were unsatisfied.
+
+## v0.4.1 — 2026-12-28
 
 **Fixes**
 - F22 clean index scope: skip and prune hidden folders/files (e.g. WhatsApp `.Shared`,

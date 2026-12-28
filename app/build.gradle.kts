@@ -23,8 +23,8 @@ android {
         applicationId = "io.github.muqadarali.offlinesearch"
         minSdk = 33
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.4.1"
+        versionCode = 5
+        versionName = "0.4.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Personal build for an arm64 phone: drop the 3 other ABIs (~35MB of ML Kit .so files).
         ndk {

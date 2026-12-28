@@ -356,7 +356,7 @@ PDFs get page-render OCR, backfill aggressiveness (default: charge-only bulk).
 |---|---|
 | No polling, no `AlarmManager` repeats, no wakelocks | observer + WorkManager only |
 | SQLite `synchronous=NORMAL` + WAL + 200-row batches | `Db.onConfigure`, `Indexer` |
-| Bulk extraction runs only while charging by default (`Prefs.ocrOnBattery = false`), always `requiresBatteryNotLow` | `Scheduler.enqueueText`, `TextWorker` |
+| Bulk extraction runs only while charging by default (`Prefs.ocrOnBattery = false`), always `requiresBatteryNotLow`; user setting/refresh replaces the unique worker so constraints cannot go stale | `Scheduler.enqueueText`, `TextWorker` |
 | One extraction at a time (single thread + mutex) | `Indexer.extractLock` |
 | Downscale to 1600px long edge before OCR; recycle bitmap immediately | `TextExtract.decode` |
 | Content hash from first 64KB only (no full-file hashing) | `ContentKey` |

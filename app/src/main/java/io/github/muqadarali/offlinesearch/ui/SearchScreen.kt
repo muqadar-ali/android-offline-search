@@ -149,13 +149,17 @@ fun SearchScreen(vm: SearchViewModel = viewModel()) {
         }
 
         if (idx.busy || idx.extracting > 0) {
+            val onBatteryScan = vm.ocrOnBattery()
             LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp))
             Text(
                 text = when {
                     idx.total == 0 && idx.indexed > 0 ->
-                        "Building index — ${idx.indexed} files so far. Search works as files arrive."
+                        "Building index — ${idx.indexed} files so far. Text search matches as extraction finishes."
+                    idx.extracting > 0 && onBatteryScan ->
+                        "Reading text in background — ${idx.extracting} left. Text search matches files as they finish."
                     idx.extracting > 0 ->
-                        "Reading text in background — ${idx.extracting} left. Search works now."
+                        "Text indexing pending — ${idx.extracting} files waiting. Charge the phone or " +
+                            "turn on \"Read text on battery\" in settings to read them."
                     else -> "Building index — search works as files arrive."
                 },
                 style = MaterialTheme.typography.labelSmall,
