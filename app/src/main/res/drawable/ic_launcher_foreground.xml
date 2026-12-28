@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone with text lines, one highlighted match, magnifier enlarging it. Fits the 66dp adaptive safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- phone body -->
+    <path android:fillColor="#0B1220" android:pathData="M37,26h24a5,5 0 0 1 5,5v46a5,5 0 0 1 -5,5h-24a5,5 0 0 1 -5,-5v-46a5,5 0 0 1 5,-5z"/>
+    <!-- screen -->
+    <path android:fillColor="#1E293B" android:pathData="M36,32h26v42h-26z"/>
+    <!-- speaker -->
+    <path android:fillColor="#475569" android:pathData="M44,29h10a1,1 0 0 1 0,2h-10a1,1 0 0 1 0,-2z"/>
+    <!-- text lines -->
+    <path android:fillColor="#94A3B8" android:pathData="M40,37h14a1.5,1.5 0 0 1 0,3h-14a1.5,1.5 0 0 1 0,-3z"/>
+    <path android:fillColor="#94A3B8" android:pathData="M40,42h18a1.5,1.5 0 0 1 0,3h-18a1.5,1.5 0 0 1 0,-3z"/>
+    <path android:fillColor="#94A3B8" android:pathData="M40,63h13a1.5,1.5 0 0 1 0,3h-13a1.5,1.5 0 0 1 0,-3z"/>
+    <path android:fillColor="#94A3B8" android:pathData="M40,68h11a1.5,1.5 0 0 1 0,3h-11a1.5,1.5 0 0 1 0,-3z"/>
+    <!-- highlighted match -->
+    <path android:fillColor="#FBBF24" android:pathData="M38,48h22a2.5,2.5 0 0 1 0,5h-22a2.5,2.5 0 0 1 0,-5z"/>
+    <path android:fillColor="#0B1220" android:pathData="M40,49.5h16a1.5,1.5 0 0 1 0,3h-16a1.5,1.5 0 0 1 0,-3z"/>
+    <!-- magnifier handle -->
+    <path android:strokeColor="#F8FAFC" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M69.5,65.5L75,71"/>
+    <!-- lens glass -->
+    <path android:fillColor="#0B1220" android:pathData="M62,58m-11,0a11,11 0 1 1 22,0a11,11 0 1 1 -22,0"/>
+    <!-- enlarged text inside lens -->
+    <path android:fillColor="#94A3B8" android:pathData="M55,52h14a1.5,1.5 0 0 1 0,3h-14a1.5,1.5 0 0 1 0,-3z"/>
+    <path android:fillColor="#FBBF24" android:pathData="M55,57h9a1.5,1.5 0 0 1 0,3h-9a1.5,1.5 0 0 1 0,-3z"/>
+    <path android:fillColor="#94A3B8" android:pathData="M55,62h12a1.5,1.5 0 0 1 0,3h-12a1.5,1.5 0 0 1 0,-3z"/>
+    <!-- ring -->
+    <path android:fillColor="#00000000" android:strokeColor="#F8FAFC" android:strokeWidth="4" android:pathData="M62,58m-11,0a11,11 0 1 1 22,0a11,11 0 1 1 -22,0"/>
+    <!-- glass highlight -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.5" android:strokeLineCap="round" android:pathData="M55,52q2,-4 6,-3.5"/>
+</vector>

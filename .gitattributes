@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.kt text diff=kotlin
+*.kts text diff=kotlin
+*.xml text
+*.md text
+*.png binary
+*.jpg binary
+*.webp binary
+*.jar binary
+*.apk binary
+gradlew text eol=lf
+*.bat text eol=crlf

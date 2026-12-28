@@ -1,0 +1,43 @@
+# --- Gradle / Android ---
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output.json
+profile.local
+
+# --- Signing / secrets (never commit) ---
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+.env
+.env.*
+
+# --- Device / local artifacts ---
+*.log
+*.db
+*.db-wal
+*.db-shm
+/tmp/
+.scratch/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+keystore.properties
+
+# personal release key — never commit
+keystore/
