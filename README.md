@@ -57,6 +57,40 @@ Full catalogue with code pointers, tests and plans: [`docs/FEATURES.md`](docs/FE
 - **Background text indexing finishes** — drains every pending batch; the pending count clears instead of sticking · [F23]
 - **Text backlog follows the battery setting** — toggling "Read text on battery" or pressing "Re-scan files now" replaces stale waiting work; status tells you when text is waiting for a charge · [F24]
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/search-highlight.jpeg" alt="Viewer showing highlighted OCR matches on a screenshot" width="320" />
+  <img src="docs/screenshots/extracted-text.jpeg" alt="Extracted text with match count, Copy text, Open file and Share actions" width="320" />
+</p>
+
+## Download & install (Android)
+
+Get the signed APK from [GitHub Releases](https://github.com/muqadar-ali/android-offline-search/releases/latest).
+No source build is needed.
+
+- **Requirements** — Android 13+, arm64 phone, ~20 MB APK.
+- **Install** — open the downloaded APK on the phone, allow "Install unknown apps" for your browser or
+  files app if Android asks, then tap **Install**.
+- **First launch** — grant Photos & videos (or All files) when prompted. Metadata search works
+  immediately; OCR/PDF text indexes in the background. Bulk text extraction waits for charging by
+  default (see [First-run indexing and low battery](#first-run-indexing-and-low-battery)).
+- **No network** — the APK has no `INTERNET` or `ACCESS_NETWORK_STATE` permission. Everything stays
+  on the phone.
+
+### Verify the download
+
+Every release is signed with the same certificate. Certificate SHA-256 fingerprint:
+
+```text
+50:98:BC:61:04:15:04:D2:27:61:8E:A5:53:2B:5E:2B:BB:8B:75:2C:03:29:4C:0A:C0:E3:0F:0B:86:D2:13:EC
+```
+
+Each release attaches `SHA256SUMS` for the APK. Download both files into one folder and run
+`shasum -a 256 -c SHA256SUMS` (macOS/Linux) or `sha256sum -c SHA256SUMS`. The command must end with
+`OK`. You can also inspect the signer yourself with
+`apksigner verify --verbose --print-certs <apk>`.
+
 ## Docs map
 
 | File | What |
@@ -64,6 +98,7 @@ Full catalogue with code pointers, tests and plans: [`docs/FEATURES.md`](docs/FE
 | [`docs/FEATURES.md`](docs/FEATURES.md) | every feature: what it does, since which version, code paths, tests, budgets, planned items |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | release history mapped to feature IDs |
 | [`docs/REVIEW.md`](docs/REVIEW.md) | review findings, Android-skills audit, device validation results |
+| [`docs/RELEASING.md`](docs/RELEASING.md) | public release assets, verification, and private signing-key rules |
 | [`PLAN.md`](PLAN.md) | design: data model, pipeline, battery contract, phases |
 | [`AGENTS.md`](AGENTS.md) | rules for agents: invariants, budgets, **docs sync contract** |
 
@@ -109,7 +144,9 @@ Note: `./gradlew connectedDebugAndroidTest` fails on HyperOS with `INSTALL_FAILE
 (it rejects Gradle's install session); `run-device-tests.sh` installs the APKs with plain
 `adb install` and invokes the runner directly.
 
-## Install on the phone
+## Install from source (dev)
+
+For contributors and device testers. Normal users should use **Download & install** above.
 
 Plug the phone in with USB debugging on, then:
 
