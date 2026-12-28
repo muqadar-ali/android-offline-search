@@ -22,7 +22,7 @@ PW="$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32 || true)"
   -storetype PKCS12 -alias offlinesearch \
   -keyalg RSA -keysize 3072 -validity 10000 \
   -storepass "$PW" -keypass "$PW" \
-  -dname "CN=Offline Search, O=Personal, C=DE" >/dev/null
+  -dname "CN=Offline Search, O=Offline Search" >/dev/null
 
 umask 077
 cat > "$REPO/keystore.properties" <<PROPS
