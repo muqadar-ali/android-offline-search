@@ -78,22 +78,39 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 Scheduler.enqueueSweep(app, full = empty)
                 if (graph.indexer.pendingTextCount() > 0) {
-                    Scheduler.enqueueText(app, chargingOnly = !graph.prefs.ocrOnBattery)
+                    Scheduler.enqueueText(app, chargingOnly = !graph.prefs.ocrOnBattery, replace = true)
                 }
             }
         }
     }
 
     fun refresh() {
+        val app = getApplication<Application>()
         viewModelScope.launch {
-            withContext(Dispatchers.IO) { graph.indexer.sweepAll(full = false, extractImmediately = true) }
+            withContext(Dispatchers.IO) {
+                graph.indexer.sweepAll(full = false, extractImmediately = true)
+                if (graph.indexer.pendingTextCount() > 0) {
+                    Scheduler.enqueueText(app, chargingOnly = !graph.prefs.ocrOnBattery, replace = true)
+                }
+            }
         }
     }
 
     fun ocrOnBattery(): Boolean = graph.prefs.ocrOnBattery
 
     fun setOcrOnBattery(enabled: Boolean) {
+        val changed = graph.prefs.ocrOnBattery != enabled
         graph.prefs.ocrOnBattery = enabled
+        if (!changed) return
+        val app = getApplication<Application>()
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                if (graph.indexer.pendingTextCount() > 0) {
+                    // Replace the unique worker so its charging constraint follows the new setting.
+                    Scheduler.enqueueText(app, chargingOnly = !enabled, replace = true)
+                }
+            }
+        }
     }
 
     fun highlightColor(): Int = graph.prefs.highlightColor

@@ -14,7 +14,7 @@ the app has **no `INTERNET` permission**.
 
 ## Features
 
-Everything below is `v0.4.1`; core search was verified on a Xiaomi 14 (Android 17 / HyperOS 4). Viewer features F17–F21 are **beta**: device data path is tested, UI tap automation is still pending.
+Everything below is `v0.4.2`; core search was verified on a Xiaomi 14 (Android 17 / HyperOS 4). Viewer features F17–F21 are **beta**: device data path is tested, UI tap automation is still pending.
 Full catalogue with code pointers, tests and plans: [`docs/FEATURES.md`](docs/FEATURES.md).
 
 ### Find things by what is *in* them
@@ -55,6 +55,7 @@ Full catalogue with code pointers, tests and plans: [`docs/FEATURES.md`](docs/FE
 - **Clear status** — indexing progress, and real errors instead of silent "no results" · [F15]
 - **Clean index only** — skips hidden app folders (e.g. WhatsApp `.Shared`), temp/encrypted backup junk, MediaStore directory rows and code/RTF files · [F22]
 - **Background text indexing finishes** — drains every pending batch; the pending count clears instead of sticking · [F23]
+- **Text backlog follows the battery setting** — toggling "Read text on battery" or pressing "Re-scan files now" replaces stale waiting work; status tells you when text is waiting for a charge · [F24]
 
 ## Docs map
 
@@ -123,6 +124,30 @@ photo/video read, notifications, and doze whitelist. Then do once in HyperOS UI:
 - Settings → Apps → Offline Search → **Battery saver = No restrictions**
 
 See `docs` in `PLAN.md` §9 for why each permission is needed.
+
+### First-run indexing and low battery
+
+A new install starts with an **empty index** and rebuilds it on the phone. Metadata (names,
+folders, dates, size) is indexed first, then text inside PDFs, photos/screenshots and plain files:
+
+- The app in the foreground reads the **12 newest** text files immediately (live path).
+- The rest is queued to a battery-friendly WorkManager job. By default it runs **only while
+  charging**, and always requires the battery to be **not low** (and the phone not thermally
+  throttled). If the battery is low, both the initial sweep and text extraction wait until the
+  phone is charged — search still matches filenames/metadata meanwhile.
+- On a fresh install at low battery you may see nothing for a text-only search until the phone is
+  charged and the pending-text counter in the app drains. The app shows
+  “Text indexing pending — N files waiting. Charge the phone or turn on "Read text on battery" in
+  settings to read them.” You can also enable **Settings → Read text on battery**, which replaces
+  the pending work immediately with on-battery extraction (still subject to low-battery/thermal
+  guards).
+
+Reinstalling does **not** create duplicate storage: the app keeps one private SQLite database
+(`offlinesearch.db`) inside its app data directory, with no copies in shared storage and
+`allowBackup=false`. `adb install -r` with the same key keeps that database; an uninstall or a
+signature change wipes it, so the next install starts from an empty index again and must rebuild
+text extraction (which is why a freshly installed app can seem to “miss” words the old install
+found). Repeated sweeps upsert by MediaStore id and never duplicate rows.
 
 ## How it works (short version)
 

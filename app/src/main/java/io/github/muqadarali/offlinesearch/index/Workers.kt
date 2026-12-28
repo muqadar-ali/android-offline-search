@@ -59,7 +59,12 @@ object Scheduler {
         WorkManager.getInstance(ctx).enqueueUniqueWork(UNIQUE_SWEEP, ExistingWorkPolicy.KEEP, req)
     }
 
-    fun enqueueText(ctx: Context, chargingOnly: Boolean) {
+    /**
+     * Queue bulk text extraction. Background sweeps use [ExistingWorkPolicy.KEEP] so live changes do
+     * not restart a running worker; user actions (battery toggle, manual refresh, permission grant)
+     * pass [replace] = true so a pending charging-only request cannot outlive the setting change.
+     */
+    fun enqueueText(ctx: Context, chargingOnly: Boolean, replace: Boolean = false) {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.NOT_REQUIRED)
             .setRequiresBatteryNotLow(true)
@@ -69,7 +74,8 @@ object Scheduler {
             .setConstraints(constraints)
             .setBackoffCriteria(androidx.work.BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
             .build()
-        WorkManager.getInstance(ctx).enqueueUniqueWork(UNIQUE_TEXT, ExistingWorkPolicy.KEEP, req)
+        val policy = if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP
+        WorkManager.getInstance(ctx).enqueueUniqueWork(UNIQUE_TEXT, policy, req)
     }
 
     fun ensurePeriodic(ctx: Context) {
