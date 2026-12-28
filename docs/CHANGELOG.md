@@ -6,6 +6,11 @@ Feature IDs refer to [`docs/FEATURES.md`](FEATURES.md).
 
 ## v0.4.2 — 2026-12-28 (current)
 
+**Distribution**
+- Published the signed release APK plus `SHA256SUMS` on GitHub Releases; added screenshots,
+  end-user install/verification steps, the signing certificate fingerprint, and
+  [`docs/RELEASING.md`](RELEASING.md).
+
 **Fixes**
 - F24 pending text work follows the battery setting: toggling "Read text on battery" now cancels and
   replaces the unique `ll-text` worker with the matching charging constraint (`ExistingWorkPolicy.REPLACE`)
